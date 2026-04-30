@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voices of Bengal | Literary Blog & Portfolio</title>
+<meta name="description" content="A bilingual literary blog exploring Bangla literature, poetry translations, and cultural essays. Academic portfolio for Bengali literature graduate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Noto+Serif+Bengali:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --ink: #1A1208;
+    --warm-brown: #6B4226;
+    --gold: #C8943A;
+    --gold-light: #F0D9A8;
+    --muted: #7A6A55;
+    --border: #E2D9CC;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(250, 247, 242, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--warm-brown);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--warm-brown); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 2rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .hero-content { max-width: 680px; }
+  .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-label::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--warm-brown);
+  }
+  .hero-bangla {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 1.5rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.8;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--warm-brown);
+    color: var(--white);
+    padding: 0.875rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--ink); transform: translateY(-1px); }
+  .btn-secondary {
+    border: 1px solid var(--warm-brown);
+    color: var(--warm-brown);
+    padding: 0.875rem 2rem;
+    border-radius: 2px;
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--warm-brown); color: var(--white); }
+
+  .hero-ornament {
+    position: absolute;
+    right: 0; top: 50%;
+    transform: translateY(-50%);
+    width: 320px; height: 400px;
+    opacity: 0.06;
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 18rem;
+    line-height: 1;
+    color: var(--warm-brown);
+    user-select: none;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 2rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-header { margin-bottom: 3rem; }
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    color: var(--ink);
+  }
+
+  /* ── ABOUT ── */
+  .about-section { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-sidebar {}
+  .avatar {
+    width: 100%; aspect-ratio: 3/4;
+    background: linear-gradient(145deg, var(--gold-light), var(--border));
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 4rem;
+    color: var(--warm-brown);
+    overflow: hidden;
+    position: relative;
+  }
+  .avatar-placeholder {
+    font-size: 5rem;
+    opacity: 0.4;
+  }
+  .avatar-tip {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(26,18,8,0.7);
+    color: rgba(255,255,255,0.8);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+    padding: 0.5rem;
+  }
+  .about-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag {
+    background: var(--gold-light);
+    color: var(--warm-brown);
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .about-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+  .about-content p {
+    color: var(--muted);
+    margin-bottom: 1.25rem;
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+  .about-content p strong { color: var(--ink); font-weight: 500; }
+  .about-bangla {
+    font-family: 'Noto Serif Bengali', serif;
+    background: var(--cream);
+    border-left: 3px solid var(--gold);
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 0 4px 4px 0;
+    color: var(--ink);
+    font-size: 1.05rem;
+  }
+  .credentials { margin-top: 2rem; }
+  .credential-item {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.875rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .credential-icon {
+    width: 36px; height: 36px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .credential-text { font-size: 0.875rem; color: var(--muted); }
+  .credential-text strong { color: var(--ink); display: block; font-size: 0.9rem; }
+
+  /* ── FEATURED POSTS ── */
+  .posts-section { background: var(--cream); }
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+  .post-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+  .post-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(107,66,38,0.1);
+  }
+  .post-card-image {
+    height: 180px;
+    background: linear-gradient(145deg, var(--gold-light), var(--border));
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 3rem;
+    color: var(--warm-brown);
+    opacity: 0.7;
+    position: relative;
+  }
+  .post-lang {
+    position: absolute; top: 1rem; right: 1rem;
+    background: var(--warm-brown);
+    color: var(--white);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border-radius: 2px;
+  }
+  .post-card-body { padding: 1.5rem; }
+  .post-category {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .post-card-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--ink);
+    margin-bottom: 0.75rem;
+    line-height: 1.35;
+  }
+  .post-card-body p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+  }
+  .post-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.75rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    padding-top: 0.875rem;
+  }
+  .read-more {
+    color: var(--warm-brown);
+    font-weight: 500;
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── TRANSLATIONS ── */
+  .translations-section { background: var(--ink); color: var(--cream); }
+  .translations-section .section-title { color: var(--gold-light); }
+  .translations-section .section-label { color: var(--gold); }
+  .translation-showcase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+  .translation-side { }
+  .translation-side-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .poem-text {
+    font-size: 1.1rem;
+    line-height: 2;
+    color: rgba(250,247,242,0.85);
+    border-left: 2px solid var(--gold);
+    padding-left: 1.5rem;
+  }
+  .poem-text.bangla {
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 1.15rem;
+  }
+  .poem-attr {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: rgba(250,247,242,0.45);
+    font-style: italic;
+  }
+  .translation-divider {
+    width: 1px;
+    background: rgba(250,247,242,0.1);
+    display: block;
+  }
+
+  /* ── SCHOLARSHIP SECTION ── */
+  .scholarship-section { background: var(--white); }
+  .scholarship-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .scholarship-card {
+    border: 1px solid var(--border);
+    padding: 1.75rem;
+    border-radius: 2px;
+    transition: border-color 0.2s;
+  }
+  .scholarship-card:hover { border-color: var(--gold); }
+  .scholarship-icon {
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .scholarship-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .scholarship-card p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--cream); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    margin-bottom: 1rem;
+  }
+  .contact-info p {
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--warm-brown); }
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    background: var(--gold-light);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.8rem; color: var(--muted); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .form-group input,
+  .form-group textarea {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { min-height: 120px; resize: vertical; }
+  .form-submit {
+    background: var(--warm-brown);
+    color: var(--white);
+    border: none;
+    padding: 0.875rem 2rem;
+    border-radius: 2px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .form-submit:hover { background: var(--ink); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(250,247,242,0.5);
+    text-align: center;
+    padding: 2.5rem 2rem;
+    font-size: 0.8rem;
+  }
+  footer a { color: var(--gold); text-decoration: none; }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+    margin-bottom: 0.75rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.25rem 3rem; }
+    .hero-ornament { display: none; }
+    .about-grid,
+    .translation-showcase,
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .translation-divider { display: none; }
+    section { padding: 4rem 1.25rem; }
+    .post-card-image { height: 140px; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-label { animation: fadeUp 0.6s ease 0.1s both; }
+  .hero h1 { animation: fadeUp 0.6s ease 0.25s both; }
+  .hero-bangla { animation: fadeUp 0.6s ease 0.35s both; }
+  .hero p { animation: fadeUp 0.6s ease 0.45s both; }
+  .hero-actions { animation: fadeUp 0.6s ease 0.55s both; }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">Voices of Bengal</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#writings">Writings</a></li>
+    <li><a href="#translations">Translations</a></li>
+    <li><a href="#scholarship">Research</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-label">Bangla Literature & Translation</div>
+    <h1>Where <em>Bengali Words</em><br>Meet the World</h1>
+    <p class="hero-bangla">বাংলা সাহিত্যের বৈশ্বিক কণ্ঠস্বর</p>
+    <p>A bilingual space for literary essays, poetry translations, and cultural criticism — bridging Bangla literature with the global academic conversation.</p>
+    <div class="hero-actions">
+      <a href="#writings" class="btn-primary">Read My Writing</a>
+      <a href="#about" class="btn-secondary">About Me</a>
+    </div>
+  </div>
+  <div class="hero-ornament">ক</div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-sidebar">
+        <div class="avatar">
+          <span class="avatar-placeholder">আ</span>
+          <div class="avatar-tip">Replace with your photo</div>
+        </div>
+        <div class="about-tags">
+          <span class="tag">Bangla Literature</span>
+          <span class="tag">Translation</span>
+          <span class="tag">Literary Criticism</span>
+          <span class="tag">Cultural Studies</span>
+          <span class="tag">Poetry</span>
+        </div>
+      </div>
+      <div class="about-content">
+        <h2>Bridging Two Literary Worlds</h2>
+        <p>I am a recent graduate in <strong>Bangla Literature</strong>, passionate about making the richness of Bengali literary tradition accessible to a global audience through translation, criticism, and cultural commentary.</p>
+
+        <div class="about-bangla">
+          বাংলা সাহিত্যের অপরিসীম ঐশ্বর্যকে বিশ্বের দরবারে তুলে ধরাই আমার লক্ষ্য।
+        </div>
+
+        <p>My writing explores the intersections of classical and contemporary Bangla literature — from Rabindranath and Jibanananda to modern voices who are reshaping Bengali fiction and poetry. I believe that literary tradition is not a museum piece — it breathes, evolves, and speaks urgently to the present.</p>
+
+        <p>This blog grew out of a simple frustration: as a student of Bangla literature, I struggled to find <strong>reliable, well-written resources</strong> in one place — whether in Bangla or English. I created this space to change that, for myself and for every student who comes after me.</p>
+
+        <div class="credentials">
+          <div class="credential-item">
+            <div class="credential-icon">🎓</div>
+            <div class="credential-text">
+              <strong>B.A. in Bangla Literature</strong>
+              University of Dhaka · 2024
+            </div>
+          </div>
+          <div class="credential-item">
+            <div class="credential-icon">✍️</div>
+            <div class="credential-text">
+              <strong>Bilingual Writer & Translator</strong>
+              Bangla ↔ English literary translation
+            </div>
+          </div>
+          <div class="credential-item">
+            <div class="credential-icon">📖</div>
+            <div class="credential-text">
+              <strong>Student Resource Builder</strong>
+              Authentic study materials for Bangla literature students
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG POSTS -->
+<section class="posts-section" id="writings">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Latest Writing</div>
+      <h2 class="section-title">Essays, Reviews & Criticism</h2>
+    </div>
+    <div class="posts-grid">
+      <div class="post-card">
+        <div class="post-card-image">
+          রবি
+          <span class="post-lang">English</span>
+        </div>
+        <div class="post-card-body">
+          <div class="post-category">Literary Criticism</div>
+          <h3>The Silence Between Words: Jibanananda Das and Modern Existentialism</h3>
+          <p>An exploration of how Jibanananda's Banalata Sen transcends romantic poetry to become a meditation on solitude and the human condition.</p>
+          <div class="post-meta">
+            <span>8 min read · April 2025</span>
+            <a href="#" class="read-more">Read →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-image">
+          সাহিত্য
+          <span class="post-lang">বাংলা</span>
+        </div>
+        <div class="post-card-body">
+          <div class="post-category">সাহিত্য বিশ্লেষণ</div>
+          <h3>রবীন্দ্রনাথের ছোটগল্পে নারীর আত্মপ্রকাশ: একটি নতুন পাঠ</h3>
+          <p>রবীন্দ্রনাথের ছোটগল্পে নারী চরিত্রগুলো কীভাবে তাদের নীরব প্রতিবাদের ভাষা খুঁজে পায়, তার একটি বিশ্লেষণাত্মক পাঠ।</p>
+          <div class="post-meta">
+            <span>৬ মিনিট · মার্চ ২০২৫</span>
+            <a href="#" class="read-more">পড়ুন →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="post-card">
+        <div class="post-card-image">
+          গল্প
+          <span class="post-lang">English</span>
+        </div>
+        <div class="post-card-body">
+          <div class="post-category">Cultural Essay</div>
+          <h3>Reading Bangladesh: How Contemporary Bangla Fiction Maps a Nation</h3>
+          <p>From Shahidul Zahir to Shahaduz Zaman — how a new generation of Bangladeshi writers is reimagining national identity through fiction.</p>
+          <div class="post-meta">
+            <span>10 min read · Feb 2025</span>
+            <a href="#" class="read-more">Read →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSLATIONS -->
+<section class="translations-section" id="translations">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Translation Work</div>
+      <h2 class="section-title">Poetry in Two Tongues</h2>
+    </div>
+    <div class="translation-showcase">
+      <div class="translation-side">
+        <div class="translation-side-label">মূল বাংলা</div>
+        <div class="poem-text bangla">
+          সব পাখি ঘরে আসে — সব নদী — ফুরায় এ জীবনের সব লেনদেন;<br>
+          থাকে শুধু অন্ধকার, মুখোমুখি বসিবার বনলতা সেন।
+        </div>
+        <div class="poem-attr">— জীবনানন্দ দাশ, বনলতা সেন (১৯৩৫)</div>
+      </div>
+      <div class="translation-divider"></div>
+      <div class="translation-side">
+        <div class="translation-side-label">English Translation</div>
+        <div class="poem-text">
+          All birds come home — all rivers — all transactions of this life grow still;<br>
+          Only darkness remains, and Banalata Sen of Natore, face to face.
+        </div>
+        <div class="poem-attr">— Jibanananda Das, Banalata Sen (tr. by me)</div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 3rem;">
+      <a href="#" class="btn-primary" style="background: var(--gold); color: var(--ink);">View All Translations</a>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOLARSHIP / RESEARCH INTERESTS -->
+<section class="scholarship-section" id="scholarship">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Academic Work</div>
+      <h2 class="section-title">Research Interests</h2>
+    </div>
+    <p style="color: var(--muted); max-width: 600px; margin-bottom: 1rem;">My academic work sits at the intersection of Bengali literary history, postcolonial theory, and translation studies — areas I hope to pursue at the graduate level.</p>
+    <div class="scholarship-grid">
+      <div class="scholarship-card">
+        <div class="scholarship-icon">📜</div>
+        <h4>Bengali Literary Modernism</h4>
+        <p>The emergence of modernist aesthetics in early 20th-century Bangla poetry and fiction, with focus on Jibanananda Das, Buddhadeva Bose, and the Kallol movement.</p>
+      </div>
+      <div class="scholarship-card">
+        <div class="scholarship-icon">🌐</div>
+        <h4>Translation Theory</h4>
+        <p>Challenges and ethics of translating culturally-embedded Bengali literature — what survives and what is necessarily lost in the act of translation.</p>
+      </div>
+      <div class="scholarship-card">
+        <div class="scholarship-icon">🏛️</div>
+        <h4>Postcolonial Literature</h4>
+        <p>How Bangladeshi writers negotiate colonial legacy, Partition memory, and national identity in post-1971 literary production.</p>
+      </div>
+      <div class="scholarship-card">
+        <div class="scholarship-icon">✍️</div>
+        <h4>Women's Writing in Bengal</h4>
+        <p>Recovering and re-reading female literary voices from colonial Bengal to contemporary Bangladesh — from Begum Rokeya to the present day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT RESOURCES -->
+<section style="background: var(--cream); padding: 6rem 2rem;" id="resources">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">For Students</div>
+      <h2 class="section-title">Study Resources</h2>
+    </div>
+    <p style="color: var(--muted); max-width: 640px; margin-bottom: 0.75rem; line-height: 1.85;">
+      When I was studying Bangla literature, finding <strong style="color: var(--ink);">authentic, trustworthy information online</strong> was genuinely hard. Most resources were scattered, unreliable, or simply didn't exist in a readable form. This section is my attempt to fix that — a curated, growing collection for students at every level.
+    </p>
+    <p style="color: var(--muted); max-width: 640px; margin-bottom: 3rem; line-height: 1.85;">
+      সাহিত্যের ছাত্রছাত্রীদের জন্য — পরীক্ষার প্রস্তুতি থেকে শুরু করে গবেষণার উপকরণ পর্যন্ত।
+    </p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem;">
+
+      <div style="background: var(--white); border: 1px solid var(--border); padding: 1.75rem; border-radius: 2px; border-top: 3px solid var(--gold);">
+        <div style="font-size: 1.75rem; margin-bottom: 1rem;">📚</div>
+        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 0.5rem;">Author Guides</h4>
+        <p style="font-size: 0.85rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem;">Detailed, exam-ready notes on major authors — Rabindranath, Jibanananda, Nazrul, Begum Rokeya, Sarat Chandra and more. Sourced from primary texts, not Wikipedia.</p>
+        <a href="#" style="font-size: 0.8rem; color: var(--warm-brown); font-weight: 500; text-decoration: none; letter-spacing: 0.05em;">Browse Guides →</a>
+      </div>
+
+      <div style="background: var(--white); border: 1px solid var(--border); padding: 1.75rem; border-radius: 2px; border-top: 3px solid var(--warm-brown);">
+        <div style="font-size: 1.75rem; margin-bottom: 1rem;">✏️</div>
+        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 0.5rem;">Exam Preparation</h4>
+        <p style="font-size: 0.85rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem;">Important questions, essay structures, and analysis frameworks for Honours and Masters examinations in Bangla literature. Based on real syllabus patterns.</p>
+        <a href="#" style="font-size: 0.8rem; color: var(--warm-brown); font-weight: 500; text-decoration: none; letter-spacing: 0.05em;">See Exam Notes →</a>
+      </div>
+
+      <div style="background: var(--white); border: 1px solid var(--border); padding: 1.75rem; border-radius: 2px; border-top: 3px solid #3B6D11;">
+        <div style="font-size: 1.75rem; margin-bottom: 1rem;">🔍</div>
+        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 0.5rem;">Text Analyses</h4>
+        <p style="font-size: 0.85rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem;">Close readings of canonical poems, novels, and plays — covering theme, form, language, and historical context. Useful for both exams and independent study.</p>
+        <a href="#" style="font-size: 0.8rem; color: var(--warm-brown); font-weight: 500; text-decoration: none; letter-spacing: 0.05em;">Read Analyses →</a>
+      </div>
+
+      <div style="background: var(--white); border: 1px solid var(--border); padding: 1.75rem; border-radius: 2px; border-top: 3px solid #185FA5;">
+        <div style="font-size: 1.75rem; margin-bottom: 1rem;">📖</div>
+        <h4 style="font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--ink); margin-bottom: 0.5rem;">Reading Lists</h4>
+        <p style="font-size: 0.85rem; color: var(--muted); line-height: 1.75; margin-bottom: 1rem;">Curated reading lists by period, genre, and topic — classical poetry, partition literature, contemporary fiction, feminist writing. With short annotations for each title.</p>
+        <a href="#" style="font-size: 0.8rem; color: var(--warm-brown); font-weight: 500; text-decoration: none; letter-spacing: 0.05em;">Explore Lists →</a>
+      </div>
+
+    </div>
+
+    <div style="margin-top: 2.5rem; background: var(--ink); color: var(--cream); padding: 2rem 2.5rem; border-radius: 2px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+      <div>
+        <p style="font-family: 'Noto Serif Bengali', serif; font-size: 1.1rem; margin-bottom: 0.35rem;">নতুন রিসোর্স পেতে চান?</p>
+        <p style="font-size: 0.85rem; color: rgba(250,247,242,0.6);">New study resources added every week — get notified.</p>
+      </div>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <input type="email" placeholder="your@email.com" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: var(--cream); padding: 0.7rem 1rem; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; outline: none; min-width: 220px;">
+        <button style="background: var(--gold); color: var(--ink); border: none; padding: 0.7rem 1.5rem; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.875rem; font-weight: 500; cursor: pointer; white-space: nowrap;">Subscribe</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-label">Get in Touch</div>
+        <h3>Let's Talk Literature</h3>
+        <p>Whether you're a fellow researcher, a publisher looking for translation work, or a student interested in Bangla literature — I'd love to hear from you.</p>
+        <div class="contact-links">
+          <a href="mailto:your@email.com" class="contact-link">
+            <div class="contact-link-icon">✉️</div>
+            your@email.com
+          </a>
+          <a href="#" class="contact-link">
+            <div class="contact-link-icon">🔗</div>
+            linkedin.com/in/your-name
+          </a>
+          <a href="#" class="contact-link">
+            <div class="contact-link-icon">📚</div>
+            academia.edu/your-profile
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="Fatima Khan">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="you@example.com">
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea placeholder="I'd like to discuss..."></textarea>
+          </div>
+          <button class="form-submit">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Voices of Bengal</div>
+  <p>A bilingual literary blog · বাংলা সাহিত্য ও অনুবাদ</p>
+  <p style="margin-top: 0.5rem;">Built to share the beauty of Bengali literature with the world.</p>
+</footer>
+
+</body>
+</html>
